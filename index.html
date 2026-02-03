@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang='ru'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no'>
+    <title>StrongBack IKEA v3</title>
+    <style>
+        :root { --bg: #ffffff; --text: #000000; --line: #000000; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: 'Helvetica', Arial, sans-serif; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); }
+        
+        /* Сообщение о запуске */
+        #debug-log { position: fixed; top: 0; width: 100%; background: #000; color: #fff; text-align: center; font-size: 10px; padding: 2px; z-index: 9999; }
+
+        .screen { display: none; position: absolute; inset: 0; padding: 25px; flex-direction: column; align-items: center; background: var(--bg); }
+        .active { display: flex !important; }
+
+        .logo-box { width: 80px; height: 80px; border: 2px solid var(--line); margin: 40px 0; position: relative; }
+        .logo-box::after { content: ''; position: absolute; top: 50%; left: 10%; width: 80%; border-top: 1px dashed var(--line); }
+
+        .block-group { width: 100%; max-width: 450px; margin-bottom: 20px; border-top: 2px solid var(--line); padding-top: 10px; }
+        .block-h { font-size: 11px; font-weight: 900; text-transform: uppercase; margin-bottom: 10px; text-align: left; width: 100%; }
+        
+        .item { border: 1px solid var(--line); padding: 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+        .s-name { font-size: 13px; font-weight: 700; text-transform: uppercase; }
+        .stepper { display: flex; align-items: center; gap: 10px; }
+        .s-btn { background: #fff; border: 1px solid #000; font-size: 18px; font-weight: bold; width: 30px; height: 30px; cursor: pointer; }
+
+        .trans-title { font-size: 30px; font-weight: 900; text-align: center; margin: 30px 0; text-transform: uppercase; }
+        
+        .card { border: 2px solid var(--line); padding: 25px 20px; width: 100%; max-width: 450px; text-align: center; }
+        .img-box { width: 100%; height: 180px; border: 1px solid var(--line); margin: 15px 0; display: flex; align-items: center; justify-content: center; font-size: 60px; }
+        
+        .reps { font-size: 70px; font-weight: 900; line-height: 1; margin: 5px 0; }
+        .g-clock { font-size: 14px; font-weight: 700; border-bottom: 2px solid var(--line); margin-bottom: 10px; }
+        
+        .btn { background: #000; color: #fff; border: none; padding: 20px; font-size: 15px; font-weight: 800; width: 100%; max-width: 300px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+        .btn:active { background: #fff; color: #000; border: 2px solid #000; }
+        
+        .rest { position: fixed; inset: 0; background: #fff; z-index: 1000; display: none; flex-direction: column; align-items: center; justify-content: center; }
+        .ikea-label { font-size: 9px; text-transform: uppercase; color: #777; margin-top: 10px; letter-spacing: 1px; }
+        
+        .progress { width: 100%; max-width: 450px; border: 1px solid #000; height: 8px; margin-bottom: 15px; }
+        #pFill { height: 100%; background: #000; width: 0%; transition: 0.3s; }
+    </style>
+</head>
+<body>
+
+    <div id='debug-log'>INITIALIZING SYSTEM...</div>
+
+    <div id='sc1' class='screen active' style='justify-content: center;'>
+        <div class='logo-box'></div>
+        <h1 style='font-size: 30px; letter-spacing: 2px; margin: 0;'>STRONGBACK</h1>
+        <p class='ikea-label'>Assembly Manual v.3.0</p>
+        <button id='start-btn' class='btn' style='margin-top: 40px;'>Start Assembly</button>
+    </div>
+
+    <div id='sc2' class='screen' style='overflow-y: auto;'>
+        <h2 style='width: 100%; max-width: 450px; text-align: left; text-transform: uppercase; font-size: 20px;'>Parts List</h2>
+        <div id='setupList' style='width: 100%; max-width: 450px; margin-bottom: 100px;'></div>
+        <div style='position: fixed; bottom: 0; left: 0; right: 0; padding: 20px; background: #fff; border-top: 1px solid #000; display: flex; justify-content: center;'>
+            <button id='confirm-setup-btn' class='btn'>Confirm All</button>
+        </div>
+    </div>
+
+    <div id='scT' class='screen' style='justify-content: center;'>
+        <p class='ikea-label'>Next Section</p>
+        <div id='tName' class='trans-title'>BLOCK</div>
+        <button id='begin-block-btn' class='btn'>Begin</button>
+    </div>
+
+    <div id='sc3' class='screen'>
+        <div id='gClock' class='g-clock'>00:00</div>
+        <div class='progress'><div id='pFill'></div></div>
+        <div class='card'>
+            <div id='wBlock' style='font-size: 9px; font-weight: 800; text-align: left; border-bottom: 1px solid #000; padding-bottom: 4px;'></div>
+            <h2 id='wName' style='margin: 10px 0;
